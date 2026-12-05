@@ -1,0 +1,17 @@
+import re
+
+# Имитация "белого шума"
+noise_text = "!@#12.05.2023$%^&document.pdf*()_+79991234567=<>2024/10/10{}|:photo.jpeg!@#+1-800-555-3535%^&*"
+
+# 1. Поиск дат
+dates = re.findall(r'(?<=\W)\d{1,4}[-./]\d{1,2}[-./]\d{1,4}(?=\W)', noise_text)
+
+# 2. Поиск файлов
+files = re.findall(r'(?<=\W)[a-zA-Z0-9_-]+\.[a-zA-Z0-9]{2,5}(?=\W)', noise_text)
+
+# 3. Поиск телефонов
+phones = re.findall(r'(?<=\W)\+?[\d\-()]{7,15}(?=\W)', noise_text)
+
+print("Даты:", dates)
+print("Файлы:", files)
+print("Телефоны:", phones)
