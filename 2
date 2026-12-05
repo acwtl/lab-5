@@ -1,0 +1,9 @@
+import re
+
+# Имитация HTML файла
+html_text = '<html><body><img src="image1.jpg" alt="test"> <img class="pic" src=\'/folder/image2.png\'> <a href="link.html">link</a></body></html>'
+
+# Ищем ссылки на изображения
+image_links = re.findall(r'<img[^>]*?src\s*=\s*["\']([^"\']+)["\']', html_text, re.IGNORECASE)
+print("Ссылки на изображения:", image_links) 
+# Выведет: ['image1.jpg', '/folder/image2.png']
