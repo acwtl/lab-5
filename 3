@@ -1,0 +1,29 @@
+import re
+import csv
+
+# Имитация файла task3.txt (данные в разном порядке, как сказано в задании)
+raw_data = """
+123 Иванов test@mail.ru 12.05.2023 www.site.ru
+Петров 456 petrov@yandex.ru site2.com 01.01.2022
+01.01.2020 789 qwerty@google.com https://example.com Сидоров
+"""
+
+# Извлекаем списки данных
+ids = re.findall(r'\b\d{1,4}\b', raw_data) # Обычно ID короткие
+surnames = re.findall(r'\b[А-ЯЁ][а-яё]+\b', raw_data)
+emails = re.findall(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b', raw_data)
+dates = re.findall(r'\b\d{2}[./-]\d{2}[./-]\d{4}\b', raw_data)
+
+# Для сайтов берем все слова с точкой, но исключаем почты (где есть @)
+urls = re.findall(r'(?<!@)\b(?:https?://)?(?:www\.)?[a-zA-Z0-9-]+\.[a-zA-Z]{2,6}\b', raw_data)
+
+# Объединяем в таблицу (предполагая, что количество элементов совпадает)
+# ВАЖНО: Если в файле порядок строк сохранен, нужно будет использовать re.finditer и собирать по строкам.
+# Здесь мы просто собираем все списки и пишем в CSV.
+with open('task3_output.csv', 'w', newline='', encoding='utf-8') as f:
+    writer = csv.writer(f)
+    writer.writerow(['ID', 'Фамилия', 'Email', 'Дата регистрации', 'Сайт'])
+    for row in zip(ids, surnames, emails, dates, urls):
+        writer.writerow(row)
+
+print("Файл task3_output.csv успешно создан!")
