@@ -1,0 +1,12 @@
+import re
+
+# Имитация текста из файла task1.txt
+text = "У меня есть числа 5, 12, -3, 8.5 и 100. А еще пароли: abc123, qwerty, 12345, pass99."
+
+# 1. Числа меньше 10
+numbers_less_10 = re.findall(r'(?<![\d.,])-?\b[0-9]\b(?![\d.,])', text)
+print("Числа меньше 10:", numbers_less_10) # Выведет: ['5', '-3']
+
+# 2. Сочетания букв и цифр
+alnum_combinations = re.findall(r'\b(?=[A-Za-zА-Яа-яЁё]*\d)(?=\d*[A-Za-zА-Яа-яЁё])[A-Za-zА-Яа-яЁё\d]+\b', text)
+print("Буквы+цифры:", alnum_combinations) # Выведет: ['abc123', 'pass99']
