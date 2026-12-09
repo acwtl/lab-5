@@ -1,12 +1,18 @@
 import re
 
-# Имитация текста из файла task1.txt
-text = "У меня есть числа 5, 12, -3, 8.5 и 100. А еще пароли: abc123, qwerty, 12345, pass99."
 
-# 1. Числа меньше 10
-numbers_less_10 = re.findall(r'(?<![\d.,])-?\b[0-9]\b(?![\d.,])', text)
-print("Числа меньше 10:", numbers_less_10) # Выведет: ['5', '-3']
+with open('task1-ru.txt', 'rb') as file:
+    text = file.read().decode()
 
-# 2. Сочетания букв и цифр
-alnum_combinations = re.findall(r'\b(?=[A-Za-zА-Яа-яЁё]*\d)(?=\d*[A-Za-zА-Яа-яЁё])[A-Za-zА-Яа-яЁё\d]+\b', text)
-print("Буквы+цифры:", alnum_combinations) # Выведет: ['abc123', 'pass99']
+words = re.findall(r'\b[A-Za-zА-Яа-яЁё0-9]+\b', text)
+num_true = {word for word in words if len(word) == 1 and word.isdigit()}
+comb_true = {
+    word for word in words
+    if re.search(r'[A-Za-zА-Яа-яЁё]', word) and re.search(r'\d', word)
+}
+
+print('1. Целые числа меньше 10:')
+print(num_true)
+
+print('\n2. Сочетания, содержащие буквы и цифры:')
+print(comb_true)
