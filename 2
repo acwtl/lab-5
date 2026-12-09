@@ -1,9 +1,17 @@
 import re
 
-# Имитация HTML файла
-html_text = '<html><body><img src="image1.jpg" alt="test"> <img class="pic" src=\'/folder/image2.png\'> <a href="link.html">link</a></body></html>'
+with open('task2.html', 'rb') as html_file:
+    html = html_file.read().decode()
 
-# Ищем ссылки на изображения
-image_links = re.findall(r'<img[^>]*?src\s*=\s*["\']([^"\']+)["\']', html_text, re.IGNORECASE)
-print("Ссылки на изображения:", image_links) 
-# Выведет: ['image1.jpg', '/folder/image2.png']
+attribute_pattern = re.compile(
+    r'''\b(?:src|href|poster|data-src|srcset)\s*=\s*["']([^"']+)["']''', re.IGNORECASE)
+css_pattern = re.compile(r'''url\(["']?([^)"']+)''', re.IGNORECASE)
+image_pattern = re.compile(
+    r'''[^,\s'"]+?\.(?:jpg|jpeg|png|gif|svg|webp|bmp|avif|ico)(?:[?#][^,\s'"]*)?''', re.IGNORECASE)
+
+values = attribute_pattern.findall(html) + css_pattern.findall(html)
+unique_links = list(dict.fromkeys(link for value in values for link in image_pattern.findall(value)))
+
+for link in unique_links:
+    print(link)
+
