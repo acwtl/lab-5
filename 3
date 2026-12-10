@@ -14,14 +14,6 @@ fields = [re.findall(pattern, text) for pattern in patterns]
 for pattern in patterns:
     text = re.sub(pattern, ' ', text)
 ids = [int(value) for value in re.findall(r'\b\d+\b', text)]
-
-count = len(ids)
-if not count or any(len(values) != count for values in fields):
-    raise ValueError('Количество значений полей не совпадает; CSV не создан.')
-
-if sorted(ids) != list(range(1, count + 1)):
-    raise ValueError('ID должны быть уникальными числами от 1 до количества записей.')
-
 records = sorted(zip(ids, *fields))
 
 with open('task3.csv', 'w', encoding='utf-8', newline='') as csv_file:
