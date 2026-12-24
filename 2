@@ -1,17 +1,14 @@
 import re
 
-with open('task2.html', 'rb') as html_file:
-    html = html_file.read().decode()
+with open('task2.html', 'r', encoding='utf-8') as html_file:
+    html = html_file.read()
 
-attribute_pattern = re.compile(
-    r'''\b(?:src|href|poster|data-src|srcset)\s*=\s*["']([^"']+)["']''', re.IGNORECASE)
+attribute_pattern = re.compile(r'''\b(?:src|href|poster|data-src|srcset)\s*=\s*["']([^"']+)["']''', re.IGNORECASE)
 css_pattern = re.compile(r'''url\(["']?([^)"']+)''', re.IGNORECASE)
-image_pattern = re.compile(
-    r'''[^,\s'"]+?\.(?:jpg|jpeg|png|gif|svg|webp|bmp|avif|ico)(?:[?#][^,\s'"]*)?''', re.IGNORECASE)
+image_pattern = re.compile(r'''[^,\s'"]+?\.(?:jpg|jpeg|png|gif|svg|webp|bmp|avif|ico)(?:[?#][^,\s'"]*)?''', re.IGNORECASE)
 
 values = attribute_pattern.findall(html) + css_pattern.findall(html)
-unique_links = list(dict.fromkeys(link for value in values for link in image_pattern.findall(value)))
-
+unique_links = {link for value in values for link in image_pattern.findall(value)}
 for link in unique_links:
     print(link)
 
