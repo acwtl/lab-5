@@ -1,18 +1,11 @@
 import re
 
+with open('task1-ru.txt', 'r', encoding='utf-8') as file:
+    text = file.read()
 
-with open('task1-ru.txt', 'rb') as file:
-    text = file.read().decode()
-
-words = re.findall(r'\b[A-Za-zА-Яа-яЁё0-9]+\b', text)
+words = re.findall(r'\b[A-Za-zА-Яа-яЁ\d]+\b', text)
 num_true = {word for word in words if len(word) == 1 and word.isdigit()}
-comb_true = {
-    word for word in words
-    if re.search(r'[A-Za-zА-Яа-яЁё]', word) and re.search(r'\d', word)
-}
+comb_true = {word for word in words if re.search(r'[A-Za-z-Яа-яЁё]', word) and re.search(r'\d', word)}
 
-print('1. Целые числа меньше 10:')
-print(num_true)
-
-print('\n2. Сочетания, содержащие буквы и цифры:')
-print(comb_true)
+print('1. Целые числа меньше 10:', num_true)
+print('\n2. Сочетания, содержащие буквы и цифры:', comb_true)
